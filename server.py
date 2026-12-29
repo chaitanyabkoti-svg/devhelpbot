@@ -32,6 +32,11 @@ class BotHandler(BaseHTTPRequestHandler):
     def do_GET(self):
         path = urlparse(self.path).path
 
+        if path == "/favicon.ico":
+            self.send_response(204)
+            self.end_headers()
+            return
+
         if path == "/api/status":
             api_key, model = get_config()
             self._send_json(200, {"ai_configured": bool(api_key), "model": model})
