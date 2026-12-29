@@ -301,7 +301,7 @@ mascot.addEventListener("click", () => {
 /* ---------------- Chat helpers ---------------- */
 function localFallback(question) {
   const words = clean(question);
-  let score = 0, answer = "Sorry, I can only help with Python programming questions and documenting Python functions.";
+  let score = 0, answer = "Could not reach the AI backend right now. Please try again in a moment.";
   for (const [keywords, reply] of data) {
     const keys = [...clean(keywords)];
     const s = keys.filter(k => words.has(k)).length / keys.length;

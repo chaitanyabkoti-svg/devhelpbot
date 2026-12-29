@@ -136,9 +136,9 @@ def reply_to(message, history=None):
                 "ai_configured": False,
             }
         return {
-            "reply": f"{REFUSAL_TEXT}\n(Tip: Add your GEMINI_API_KEY in .env to enable AI answers for more Python questions.)",
+            "reply": "AI is not configured yet. Add GEMINI_API_KEY in .env (local) or in Vercel Project Settings → Environment Variables, then redeploy.",
             "source": "Local fallback (GEMINI_API_KEY not set)",
-            "on_topic": False,
+            "on_topic": True,
             "trace": trace,
             "ai_configured": False,
         }
